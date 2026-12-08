@@ -1,15 +1,17 @@
+
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        count = 0
-        prefix = 0
-        hashmap = {0: 1}
+        count = {0: 1}
+        prefix_sum = 0
+        result = 0
 
-        for n in nums:
-            prefix += n
+        for num in nums:
+            prefix_sum += num
+            need = prefix_sum - k
 
-            if prefix - k in hashmap:
-                count += hashmap[prefix - k]
+            if need in count:
+                result += count[need]
 
-            hashmap[prefix] = hashmap.get(prefix, 0) + 1
+            count[prefix_sum] = count.get(prefix_sum, 0) + 1
 
-        return count
+        return result
